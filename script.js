@@ -32,7 +32,6 @@ let seconds = 0;
 let timerInterval = null;
 let timerStarted = false;
 
-
 // Creating cards
 function createCards() {
   emojis.sort(() => Math.random() - 0.5);
@@ -134,10 +133,8 @@ button.addEventListener("click", function () {
 
   seconds = 0;
   timerStarted = false;
-   timerInterval=null;
+  timerInterval = null;
   timerElement.textContent = "Time: 00:00";
-
- 
 
   createCards();
 });
