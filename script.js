@@ -20,6 +20,7 @@ let totalCount = document.getElementById("total");
 let cardsContainer = document.querySelector(".cardsContainer");
 let button = document.getElementById("restartBtn");
 let timerElement = document.getElementById("timer");
+let notmatches = document.getElementById("nomatch");
 
 // Game variables
 let firstcard = null;
@@ -27,6 +28,7 @@ let secondcard = null;
 let lockBoard = false;
 let moves = 0;
 let matches = 0;
+let notmatch = 0;
 
 let seconds = 0;
 let timerInterval = null;
@@ -95,6 +97,10 @@ function createCards() {
           }
         } else {
           // Cards did not match
+
+          notmatch++;
+          notmatches.textContent = notmatch;
+
           setTimeout(function () {
             firstcard.textContent = "*";
             secondcard.textContent = "*";
@@ -119,9 +125,11 @@ createCards();
 button.addEventListener("click", function () {
   moves = 0;
   matches = 0;
+  notmatch = 0;
 
   movesCount.textContent = moves;
   matchesCount.textContent = matches;
+  notmatches.textContent = notmatch;
 
   firstcard = null;
   secondcard = null;
